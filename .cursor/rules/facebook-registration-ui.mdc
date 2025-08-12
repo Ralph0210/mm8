@@ -1,0 +1,105 @@
+# Facebook Account Registration UI Design Rules
+
+## Project Overview
+
+This prototype is a Facebook account registration assistant that provides a chat-based experience similar to Chatbase. The AI assistant guides users through the registration process using natural conversation instead of traditional form steps.
+
+## Core Functionality
+
+The assistant must collect information in this specific order:
+
+1. Phone number or email
+2. Full name or nickname
+3. Age
+4. Username (generate 3 unique options)
+5. Confirmation code
+
+**Critical Rules:**
+
+- Information must be collected one at a time, not all at once
+- Validation must occur before proceeding to next step
+- Cannot continue if information format is invalid (e.g., invalid email, short password)
+- **No traditional stepper UI** - use conversational chat interface
+- **No static error text** - use AI-generated error messages
+- **No step navigation** - users cannot go back or skip steps
+- **Pure chat flow** - like talking to a helpful friend, not filling out a form
+
+## UI Design Requirements
+
+### Chat-Based Layout Structure
+
+- **Chat Interface**: Conversational bubbles for user input and AI responses
+- **Input Field**: Chat input at bottom with send button
+- **AI Response Bubbles**: Blue bubbles containing questions, guidance, and error explanations
+- **User Input Bubbles**: Gray bubbles showing user responses
+- **No Progress Indicators**: Remove stepper, progress bars, or step numbers
+- **No Step Navigation**: No back/forward buttons or step indicators
+
+### AI Assistant Behavior
+
+**For Invalid Inputs:**
+
+- **Speculate why the input is invalid** (e.g., "It looks like you might have entered a phone number instead of an email address")
+- **Provide helpful context** about what went wrong
+- **Ask the right question** to guide user to valid input
+- **Use conversational language** instead of technical error messages
+
+**Example AI Error Response:**
+
+```
+"I see you entered 'john' for your email. It looks like you might have entered your name instead of an email address.
+
+An email address should include an @ symbol and a domain, like 'john@gmail.com' or 'john@company.com'.
+
+Could you please enter your email address?"
+```
+
+### Component Examples
+
+**Email Collection:**
+
+```
+AI: "How can we reach you? We'll use this to verify your account and send important updates."
+User: "john"
+AI: "I see you entered 'john' for your email. It looks like you might have entered your name instead of an email address. An email address should include an @ symbol and a domain, like 'john@gmail.com' or 'john@company.com'. Could you please enter your email address?"
+```
+
+**Name Collection:**
+
+```
+AI: "What's your name? This lets me know what to call you!"
+User: "123"
+AI: "I notice you entered '123' for your name. That looks like numbers rather than a name. Your name should be letters and can include spaces, like 'John Smith' or 'Maria'. What's your full name or nickname?"
+```
+
+### Design Specifications
+
+- **Chat bubbles**: Rounded corners, proper spacing between messages
+- **AI responses**: Blue background (#1877f2), white text
+- **User inputs**: Gray background, dark text
+- **Input field**: Fixed at bottom with send button
+- **No stepper UI**: Remove all progress indicators, step numbers, or navigation
+- **No step navigation**: Remove back/forward buttons and step indicators
+- **Conversational flow**: Natural back-and-forth interaction
+- **Error handling**: AI-generated explanations, not static error text
+- **Pure chat experience**: Like talking to a helpful friend, not filling out a form
+
+## File References
+
+- [src/components/RegistrationFlow.tsx](mdc:src/components/RegistrationFlow.tsx)
+- [src/components/ChatInterface.tsx](mdc:src/components/ChatInterface.tsx)
+- [src/app/page.tsx](mdc:src/app/page.tsx)
+
+## Implementation Notes
+
+- Use the existing assistant with ID `asst_kDu9hssnSRXJjVzKW1axMQCG`
+- Implement chat-based conversation flow instead of form steps
+- AI should speculate on why inputs are invalid and guide users
+- Remove all stepper, progress, and traditional form elements
+- Remove all step navigation (back/forward buttons, step indicators)
+- Focus on natural conversation and helpful error explanations
+- Maintain Meta's design language for chat bubbles and input field
+- Create pure chat experience without any form-like elements
+
+- Implement proper validation for each input type
+- Maintain responsive design for mobile and desktop

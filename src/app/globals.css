@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Material+Icons");
 @import "tailwindcss";
 
 :root {
@@ -22,5 +23,33 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  position: relative;
+}
+
+/* Meta-style button focus states */
+button:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: #1877f2;
+}
+
+/* Custom scrollbar for better UX */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
 }

@@ -6,13 +6,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Meta-style Header */}
-      {/* <header className="bg-white shadow-sm border-b">
+      <header className="bg-white shadow-sm border-b">
         <div className="max-w-md mx-auto px-4 py-4">
           <div className="flex items-center justify-center">
-            <div className="text-blue-600 text-3xl font-bold">facebook</div>
+            <img src="/logo.png" alt="Logo" className="h-8 w-auto" />
           </div>
         </div>
-      </header> */}
+      </header>
 
       {/* Main Registration Content */}
       <main className="max-w-md mx-auto px-4 py-8">

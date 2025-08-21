@@ -83,7 +83,7 @@ export default function RegistrationFlow() {
     <div className="bg-white rounded-lg shadow-lg max-w-md mx-auto h-[600px] flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-center p-4 border-b">
-        <div className="text-blue-600 text-2xl font-bold">facebook</div>
+        <img src="/logo.png" alt="Logo" className="h-6 w-auto" />
       </div>
 
       {/* Step prompt injected into message stream by hook; no pinned header here */}
